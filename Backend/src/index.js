@@ -5,9 +5,11 @@ const app = require("./app");
 const env = require("./config/env");
 const connectDb = require("./config/db");
 const { initSocketIO } = require("./lib/socketIO");
+const seedSuperAdmin = require("./utils/seedSuperAdmin");
 
 const bootstrap = async () => {
   await connectDb();
+  await seedSuperAdmin();
 
   const server = http.createServer(app);
   // Live order alerts for the mobile app (see lib/appNotifications)

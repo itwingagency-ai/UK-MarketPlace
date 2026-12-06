@@ -8,7 +8,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ukmarketplace.app"
+      "bundleIdentifier": "com.ukmarketplace.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.ukmarketplace.app",
@@ -23,7 +26,20 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "@react-native-google-signin/google-signin",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.1027118920712-1esuctaq7j2uudiqjf4q7es9sv4pv8lq"
+        }
+      ],
       [
         "@stripe/stripe-react-native",
         {
@@ -46,13 +62,20 @@
           "color": "#50178E",
           "defaultChannel": "orders"
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "extra": {
       "eas": {
         "projectId": "91d2d940-c963-4b29-8158-2e9ccc95d479"
       }
     },
-    "scheme": "ukmarketplace"
+    "scheme": "ukmarketplace",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/91d2d940-c963-4b29-8158-2e9ccc95d479"
+    }
   }
 }
