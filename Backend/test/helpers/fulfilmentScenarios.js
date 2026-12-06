@@ -14,6 +14,12 @@ const londonWeekday = () =>
 const openEveryDay = (overrides = {}) =>
   Object.fromEntries(DAYS.map((d) => [d, { open: "08:00", close: "20:00", isClosed: false, ...(overrides[d] || {}) }]));
 
+// ASAP checkouts are refused while the store is closed, so with 08:00-20:00
+// hours today these tests failed whenever the suite ran outside those hours
+// (UK time). Open all day today; later days keep 08:00-20:00 for the slot tests.
+// Only 23:59-00:00 London time remains closed.
+const openAllDayToday = () => openEveryDay({ [londonWeekday()]: { open: "00:00", close: "23:59" } });
+
 const runFulfilmentScenarios = ({ replSet }) => {
   describe(`collection and time slots end to end (${replSet ? "transaction" : "compensation"} path)`, () => {
     let h;
@@ -37,7 +43,7 @@ const runFulfilmentScenarios = ({ replSet }) => {
         {
           $set: {
             timezone: "Europe/London",
-            operatingHours: openEveryDay(),
+            operatingHours: openAllDayToday(),
             fulfilment: { deliveryEnabled: true, collectionEnabled: true, slotLengthMins: 60, leadTimeMins: 60, maxOrdersPerSlot: 1, daysAhead: 3 },
           },
         }
